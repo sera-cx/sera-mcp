@@ -4,9 +4,14 @@
   "description": "Multi-currency MCP server backed by Sera (stablecoin FX). Lets any agent discover currencies, quote, route, and execute stablecoin swaps through one standard tool interface.",
   "type": "module",
   "homepage": "https://agents.sera.cx",
-  "repository": { "type": "git", "url": "git+https://github.com/sera-cx/sera-mcp.git" },
-  "bugs": { "url": "https://github.com/sera-cx/sera-mcp/issues" },
-  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sera-cx/sera-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sera-cx/sera-mcp/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
   "mcpName": "io.github.sera-cx/sera-mcp",
   "keywords": [
     "mcp",

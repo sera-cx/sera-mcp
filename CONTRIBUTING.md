@@ -57,18 +57,19 @@ Expect: the registry to have **56** tools and `tools/list` to return **55** unde
 
 Don't open a public issue for security findings. Email the maintainer (see GitHub profile) or use [GitHub's private security advisory](https://github.com/sera-cx/sera-mcp/security/advisories/new).
 
-## Ownership and licence
+## Contributions and licence
 
-By contributing, you assign copyright and related rights in your contribution to
-Working Ants Inc., with effect from creation, in accordance with the contributor
-terms you accepted at https://community.sera.cx. Where that assignment is not
-effective under applicable law, you grant Working Ants Inc. an exclusive,
-perpetual, irrevocable, worldwide, royalty-free, transferable licence to the
-contribution, with the right to enforce it against third parties.
+You keep the copyright in what you contribute. By submitting a contribution for
+inclusion here, you grant Working Ants Inc. a perpetual, irrevocable, worldwide,
+royalty-free, non-exclusive, transferable licence, with the right to sublicense,
+to use, copy, modify and distribute your contribution and to license it to others
+under the Sera.cx Settlement Licence, any later version of it, and any commercial
+licence under its section 2.5. You confirm you have the right to grant this. This
+mirrors section 10 of [`LICENSE`](LICENSE), which governs.
 
-Working Ants Inc. releases this project under the licence in
-[`LICENSE`](LICENSE). Your contribution is licensed back to you, and to
-everyone, under that licence.
+We may ask you to sign a short contributor agreement on those terms before a
+contribution is merged.
 
-If you are not willing to assign your contribution on these terms, please open
-an issue to discuss it before sending a pull request rather than submitting one.
+Contributions made before this repository moved to the Sera.cx Settlement Licence
+were made under the MIT licence then in force, or under separate terms agreed with
+the contributor.
