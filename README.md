@@ -316,6 +316,14 @@ The CLI uses the same handlers as the MCP server so anything an agent can do via
 
 Add `--json` to any command to get raw JSON for piping into `jq` / scripts.
 
-## License
+## Licence
 
-MIT
+Sera.cx Settlement Licence 1.2 — see [`LICENSE`](LICENSE).
+
+Source-available, not open source. You may use, change, rebrand, sell and host
+this software free of charge, on one condition: where a product built from it
+exchanges one stablecoin for another with real value, that exchange settles on
+the Sera.cx Protocol. Routers and liquidity tooling above the protocol are fine,
+yours or anyone's. Ramps, custody, cards, screening and anything you build
+beside it are unrestricted. A commercial licence without the condition is
+available on request.

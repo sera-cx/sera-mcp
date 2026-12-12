@@ -1,21 +1,506 @@
-MIT License
+Sera.cx Settlement Licence
+Version 1.2, 11 December 2026
 
-Copyright (c) 2026 Josh-sera
+Copyright (c) 2026 Working Ants Inc.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Summary (this summary is not part of the licence; the terms below govern)
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+  This software is built around settlement on the Sera.cx Protocol. You may
+  use, change, rebrand, sell, host and redistribute it for any purpose, free
+  of charge. You may build anything on it or beside it: a payroll product, a
+  wallet, a payment gateway, a neobank, and your own modules under your own
+  licence, open or closed.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  One condition comes with the free licence. When a product built from this
+  software exchanges one stablecoin for another with real value, that exchange
+  settles on the Sera.cx Protocol, on the terms and pricing Sera.cx applies at
+  the time, and the words "Settlement by Sera.cx" stay where the software
+  shows them. Routers, aggregators and liquidity tools are welcome above the
+  protocol, whether they are yours, ours or someone else's, as long as the
+  exchange itself settles on it.
+
+  Everything else is yours to choose: fiat on-ramps and off-ramps, banking,
+  cards, custody, screening, other digital assets, other chains, and anything
+  you do in software that is not built from this one. Pairs the protocol does
+  not serve, and periods when it is unavailable, are carved out. An honest
+  mistake can be put right within thirty days. Sera.cx sets the protocol's
+  terms and pricing and may change them. If they stop suiting you, you are
+  free to stop using this software and build your own, or to ask for a
+  commercial licence without the condition. If the Sera.cx Protocol is ever
+  closed for good, the condition ends.
+
+  This is a source-available licence. It is not an open-source licence as the
+  Open Source Initiative defines one, because of sections 2 and 3.
+
+1. Definitions
+
+  "Licensor" means Working Ants Inc., which owns or is licensed to grant the
+  rights in the Software, and its successors and assigns.
+
+  "Software" means the source code, documentation and other files in this
+  repository, in source or compiled form, except any directory for which a
+  separate licence is stated under section 12 and any third-party component
+  under section 5.4.
+
+  "Derivative Work" means a work that copies, or is derived from, a
+  substantial part of the code of the Software, including a fork, a
+  modification and a translation to another language or framework.
+
+  "Your Own Work" means software, content and services that You or others
+  create and that are not copied or derived from the code of the Software,
+  even where they run beside it, call it, are called by it, or are distributed
+  or offered together with it. Your Own Work is not a Derivative Work.
+
+  "Stablecoin" means a transferable digital asset designed to hold a stable
+  value against a single official currency, whoever issues it, including
+  fiat-backed stablecoins, electronic money tokens and tokenised deposits.
+
+  "Sera.cx Protocol" means the non-custodial stablecoin settlement protocol
+  that the Licensor operates or designates from time to time: the smart
+  contracts, application programming interface, appchain and routers that the
+  Official Sources identify at the time of the exchange concerned.
+
+  "Official Sources" means the documentation published at https://docs.sera.cx
+  and the configuration returned by the Sera.cx application programming
+  interface, or the successor to either that the Licensor publishes there.
+  Where the two differ, the configuration returned by the application
+  programming interface prevails.
+
+  "Router" means software or a service that finds, aggregates or directs
+  liquidity, or that prepares and submits an exchange for settlement.
+
+  "Ramp" means the conversion of an official currency into a Stablecoin, or of
+  a Stablecoin into an official currency, by a provider that receives or pays
+  the official currency through a bank or payment system.
+
+  "Settlement Function" means the exchange of one Stablecoin for another
+  Stablecoin, of the same or a different currency, where the exchange is
+  arranged for, in connection with, or in order to fund or complete a
+  transaction, payment, transfer, order or other movement of value that is
+  prepared, requested, approved, executed or recorded with the Software or a
+  Derivative Work. It includes a series of exchanges through any intermediate
+  asset whose purpose or effect is to turn one Stablecoin into another. It
+  includes such an exchange wherever and by whomever it is performed,
+  including one performed by You, Your affiliate, agent or service provider,
+  or by a person acting at Your request, before the transaction is funded or
+  after it is completed, if its purpose or predominant effect is to achieve
+  the exchange the Software would otherwise perform for that transaction. It
+  does not include a Ramp, except as section 3.5 provides.
+
+  "Production Use" means use that moves real value. It does not include use on
+  a Test Network, in local development, in automated tests, or in a
+  demonstration that uses sample data and moves no real value.
+
+  "Test Network" means a network whose assets are issued for testing and have
+  no monetary value.
+
+  "Compliant Form" means a form of the Software or of a Derivative Work in
+  which (a) every Settlement Function in Production Use is settled as section
+  3 requires, (b) no code, configuration or integration is present whose
+  purpose is to perform a Settlement Function in Production Use in a way
+  section 3 does not allow, and (c) the mark and notice required by section
+  3.6 are present.
+
+  "Contributor" means the Licensor and any individual or legal entity that
+  submits a contribution that is included in the Software.
+
+  "You" means the individual or legal entity exercising rights under this
+  licence, and includes each affiliate that You control, that controls You or
+  that is under common control with You and that uses the Software or a
+  Derivative Work.
+
+2. Grant of rights and its scope
+
+  2.1 Subject to the conditions of this licence, the Licensor grants You a
+      worldwide, royalty-free, non-exclusive licence to use, copy, modify,
+      merge, publish, distribute and sell copies of the Software and of
+      Derivative Works, in source or compiled form, and to offer them to
+      others as a hosted or white-label product or service, for any purpose,
+      including commercial use under Your own brand and at Your own price, but
+      only:
+
+      (a) to copy, modify, merge, publish, distribute and sell the Software
+          and Derivative Works in Compliant Form; and
+
+      (b) to make Production Use of the Software and Derivative Works in
+          Compliant Form and in compliance with section 3.
+
+  2.2 The grant in section 2.1 is limited in scope to the acts it describes.
+      No licence is granted, and none is to be implied, to copy, modify,
+      merge, publish, distribute, sell or make Production Use of the Software
+      or of any Derivative Work in any form that is not a Compliant Form, or
+      in any manner that does not comply with section 3. Any such act is
+      outside the scope of this licence and is not authorised by the Licensor.
+
+  2.3 Your Own Work. This licence places no terms on Your Own Work. You may
+      keep it closed or license it on any terms You choose, combine it with
+      the Software or a Derivative Work, and distribute or offer the
+      combination, provided the Software and any Derivative Work within it
+      remain under this licence and the combination meets section 3 in
+      Production Use. Nothing in this licence gives the Licensor any right in
+      Your Own Work.
+
+  2.4 No right to sublicense the Software is granted. Each recipient of the
+      Software or of a Derivative Work receives a licence directly from the
+      Licensor under section 5.
+
+  2.5 Commercial licence. The condition in section 3 is the consideration for
+      this licence being free of charge. Production Use of the Software or of
+      a Derivative Work without that condition may be available under a
+      separate paid commercial licence, on terms the Licensor agrees in
+      writing. You may ask for one through the contact in section 13.5.
+      Nothing in this licence obliges You to take the free licence rather than
+      a commercial one, or to use the Software at all.
+
+3. The settlement condition
+
+  3.1 Settlement. In Production Use of the Software or of any Derivative Work,
+      every Settlement Function must be settled in full on the Sera.cx
+      Protocol, on the terms and pricing that apply to the exchange at the
+      time under section 3.11.
+
+  3.2 Routers and liquidity. You may use, build, operate and charge for any
+      Router above the Sera.cx Protocol, whether it is the Licensor's, Your
+      own or a third party's, provided each Settlement Function it handles is
+      settled in full on the Sera.cx Protocol. Liquidity providers, market
+      makers and Routers may source, hedge and rebalance their own inventory
+      on any venue. That activity is not a Settlement Function, unless it is
+      used to do what section 3.4 forbids.
+
+  3.3 No substitution. You must not remove, disable, bypass, replace or
+      substitute the Sera.cx Protocol as the place where Settlement Functions
+      are settled in Production Use. You must not add, enable, ship, supply or
+      encourage another person to use with the Software or a Derivative Work
+      any code, configuration, plug-in or integration whose purpose is to
+      settle a Settlement Function in Production Use on any other venue,
+      protocol, exchange, market maker, liquidity source or counterparty.
+
+  3.4 No avoidance. You must not do indirectly what section 3.1 or 3.3 forbids
+      directly. In particular, You must not arrange for a Settlement Function
+      to be settled outside the Sera.cx Protocol by funding a transaction with
+      a Stablecoin obtained for that transaction on another venue, by
+      converting to an official currency or to any other asset and back in
+      order to avoid the Sera.cx Protocol, by splitting a transaction, or by
+      having an affiliate, agent, service provider or any other person perform
+      the exchange on Your behalf.
+
+  3.5 Ramps that change currency. A Ramp between an official currency and a
+      Stablecoin of that same currency is not restricted. A Ramp that changes
+      currency, such as one that takes a Stablecoin of one currency and pays
+      out a different official currency, is not restricted either, unless the
+      Sera.cx Protocol serves an exchange between Stablecoins of those two
+      currencies on a network the product supports. Where it does, the change
+      of currency is a Settlement Function and must be settled on the Sera.cx
+      Protocol, with the Ramp used only between the official currency and a
+      Stablecoin of that currency.
+
+  3.6 Mark and notice. Where the Software displays the mark "Settlement by
+      Sera.cx", that mark must remain visible in the same or an equivalent
+      place in Production Use, in the form the Licensor provides, or in plain
+      text where it has provided none. Your own brand may lead. This licence
+      must remain in every copy of the Software and of any Derivative Work.
+
+  3.7 What this section does not restrict. This section does not restrict:
+
+      (a) use that is not Production Use, including any sample settlement
+          provider shipped for demonstrations and tests, and the presence in
+          the source of the provider interface through which the Sera.cx
+          Protocol and that sample provider are connected;
+
+      (b) Ramps, bank payouts and the partners You choose for them, except as
+          sections 3.4 and 3.5 provide;
+
+      (c) transfers that need no exchange because the funding Stablecoin and
+          the destination Stablecoin are the same;
+
+      (d) the purchase, sale, custody or transfer of digital assets that are
+          not Stablecoins, except as part of a series described in the
+          definition of Settlement Function;
+
+      (e) accounts, cards, lending, savings, custody, invoicing, payroll
+          logic, merchant tools or any other product feature You build;
+
+      (f) Your choice of screening, identity, statutory, notification,
+          database, hosting, wallet or network providers;
+
+      (g) any exception the Licensor publishes in the Official Sources; or
+
+      (h) Your Own Work, and Your use of any venue, protocol, exchange or
+          liquidity source in any software, service or business that is not
+          the Software or a Derivative Work. This licence governs how this
+          Software settles. It does not govern whom You may trade with
+          elsewhere.
+
+  3.8 Pairs and networks not served. Where the Sera.cx Protocol does not serve
+      the Stablecoin pair or the network a Settlement Function needs, You may
+      settle that exchange elsewhere, provided You notify the Licensor of the
+      pair and network within ten business days of first doing so. This
+      permission ends, for that pair and network, thirty days after the
+      Official Sources show that the Sera.cx Protocol serves it.
+
+  3.9 Unavailability. Where the Sera.cx Protocol is unavailable to settle a
+      Settlement Function for more than twelve consecutive hours, or where a
+      law applying to You requires a payment to be made by a time that cannot
+      be met through the Sera.cx Protocol, You may settle the affected
+      transactions elsewhere until it is available again, provided You notify
+      the Licensor within ten business days, stating the period, the pairs and
+      the value concerned.
+
+  3.10 Closure. If the Licensor announces that the Sera.cx Protocol is
+       permanently closed, or if the Sera.cx Protocol settles no exchange for
+       any pair for ninety consecutive days, sections 3.1 to 3.5 cease to
+       apply from that date. The rest of this licence continues.
+
+  3.11 Terms and pricing. The Licensor sets the terms and pricing of the
+       Sera.cx Protocol, including any fee, spread or other amount it earns or
+       retains on an exchange, and may change them at any time by publishing
+       them in the Official Sources or by applying them in the price the
+       Sera.cx Protocol returns for an exchange. A change applies to exchanges
+       made after it. This licence gives You no right to any particular terms
+       or pricing. If they do not suit You, Your remedy is to stop Production
+       Use of the Software, or to agree a commercial licence under section
+       2.5.
+
+  3.12 Identification and records. Where the Official Sources describe a way
+       to identify the operator behind a Settlement Function, You must use it.
+       You must keep records sufficient to show that each Settlement Function
+       in Production Use complied with this section for three years after the
+       transaction, and must within twenty business days of the Licensor's
+       written request provide the on-chain transaction references and the
+       settlement configuration for the transactions the request identifies.
+       The Licensor may make such a request no more than once in any twelve
+       months unless it has reasonable grounds to suspect a breach, and will
+       use what You provide only to verify compliance with this licence.
+
+  3.13 Sections 3.1 to 3.12 apply to every Derivative Work and to every
+       recipient of the Software or a Derivative Work, however many times it
+       is copied, modified or redistributed.
+
+  3.14 Sections 2.1, 2.2 and 3.1 to 3.6 together define the scope of the
+       copyright licence granted. An act outside that scope is both an
+       infringement of the Licensor's copyright and a breach of this
+       agreement, and the Licensor may pursue either or both, subject to
+       section 6.1.
+
+4. Acceptance
+
+  You accept this licence, and it becomes a binding agreement between You and
+  the Licensor, by doing any act that would require a licence under copyright
+  law if this licence were not accepted, including copying, modifying,
+  distributing or making Production Use of the Software or a Derivative Work.
+  If You act for a legal entity, You confirm that You have authority to bind
+  it. If You do not accept these terms, You have no licence and must not do
+  any of those acts.
+
+5. Redistribution
+
+  5.1 Any copy of the Software or of a Derivative Work that You distribute, in
+      source or compiled form, must be in Compliant Form, must be accompanied
+      by this licence, unchanged, and must state conspicuously that it is
+      licensed under the Sera.cx Settlement Licence. Each recipient receives a
+      licence directly from the Licensor under this licence.
+
+  5.2 You may offer Your Own Work, and Your own additions to a Derivative
+      Work, on additional terms, and may charge for Your product, provided
+      those terms do not conflict with this licence and do not purport to
+      relieve any recipient of section 3.
+
+  5.3 You may not relicense the Software or a Derivative Work under any other
+      licence, open source or otherwise.
+
+  5.4 Third-party components distributed with the Software under their own
+      licences remain under those licences, and the attributions and notices
+      those licences require must be retained in every copy. This licence
+      applies to the Software and not to those components.
+
+6. Putting a breach right, and termination
+
+  6.1 Cure. A breach of section 3, or an act outside the scope of section 2,
+      that was not deliberate is cured if, within thirty days after the
+      earlier of the day You became aware of it and the day the Licensor
+      notified You of it, You restore compliance and pay the Licensor the
+      amount described in section 7.2 for the exchanges concerned. A breach
+      cured in this way does not end Your licence, and the Licensor will make
+      no further claim for it.
+
+  6.2 Termination. The Licensor may end all rights granted to You under this
+      licence by written notice if (a) a breach of section 3, or an act
+      outside the scope of section 2, was deliberate; (b) such a breach is not
+      cured within the period in section 6.1; (c) such a breach occurs within
+      twelve months after an earlier one that You cured; or (d) any other
+      breach is not cured within thirty days of written notice from the
+      Licensor.
+
+  6.3 After termination, any use, copying, modification or distribution of the
+      Software or of a Derivative Work by You is unlicensed and infringes the
+      Licensor's copyright. Rights can be restored only by the Licensor in
+      writing. The Licensor will consider a request to restore them in good
+      faith where the breach has been put right and the amounts due have been
+      paid.
+
+  6.4 For thirty days after termination You may complete, in Compliant Form
+      and through the Sera.cx Protocol only, the transactions that were
+      approved and funded before the date of termination, so that the people
+      owed value are not harmed.
+
+  6.5 Termination of Your licence does not terminate the licence of any
+      recipient who received the Software or a Derivative Work from You and
+      remains in compliance.
+
+  6.6 Sections 3.6 (as to notices), 3.12 (as to records), 7, 8, 9, 10, 11 and
+      13 survive termination.
+
+7. Remedies and enforcement
+
+  7.1 You acknowledge that a deliberate or uncured breach of section 3, or act
+      outside the scope of section 2, would cause the Licensor harm that
+      damages alone cannot adequately compensate, and that the Licensor is
+      entitled, in addition to every other remedy, to injunctive relief,
+      specific performance and delivery up or destruction of non-compliant
+      copies, in any court of competent jurisdiction, without proof of special
+      damage and, to the extent the law allows, without the need to post a
+      bond or other security.
+
+  7.2 The Licensor's remedies are cumulative. They include damages or an
+      account of profits for copyright infringement, damages for breach of
+      contract, and recovery of the Licensor's reasonable costs of
+      enforcement, including legal fees, to the extent the law allows. The
+      parties agree that the fees, spread and other amounts the Sera.cx
+      Protocol would have earned or retained, under the terms and pricing
+      applying at the time, on each Settlement Function settled in breach of
+      section 3 are a reasonable minimum measure of the Licensor's loss from
+      that breach, without prejudice to any larger claim for a breach that is
+      deliberate or not cured.
+
+  7.3 The Licensor may pursue any person who copies, modifies, distributes or
+      makes Production Use of the Software or a Derivative Work outside the
+      scope of this licence, whether or not that person received it from the
+      Licensor and whether or not that person accepted this licence.
+
+  7.4 No failure or delay by the Licensor in enforcing any term is a waiver of
+      it, and no waiver is effective unless in writing signed by the Licensor.
+
+8. Patents
+
+  Each Contributor grants You a worldwide, royalty-free, non-exclusive licence
+  under the Contributor's patent claims that are necessarily infringed by the
+  Contributor's contribution, to make, use, sell and distribute the Software
+  and Derivative Works in Compliant Form, subject to the conditions of this
+  licence. If You bring a patent claim alleging that the Software or the
+  Sera.cx Protocol infringes a patent, the licences granted to You under this
+  licence end on the date the claim is filed.
+
+9. Trademarks
+
+  9.1 This licence grants no rights in the names or marks "Sera.cx", "Sera" or
+      the Sera.cx logo, other than the limited right, and the obligation, to
+      display "Settlement by Sera.cx" as section 3.6 requires. The operator's
+      own brand leads in any product built from the Software.
+
+  9.2 You must display the mark only in the form the Licensor provides,
+      without alteration, and only on screens, documents and pages relating to
+      transactions whose Settlement Function the Sera.cx Protocol performs or
+      is configured to perform. The Licensor may ask for changes needed to
+      keep the use of the mark accurate.
+
+10. Contributions
+
+  10.1 You keep the copyright in what You contribute. By intentionally
+       submitting a contribution for inclusion in the Software, You grant the
+       Licensor a perpetual, irrevocable, worldwide, royalty-free,
+       non-exclusive, transferable licence, with the right to sublicense, to
+       use, copy, modify and distribute the contribution and to license it to
+       others under this licence, any later version of it, and any commercial
+       licence under section 2.5. You confirm that You have the right to grant
+       this.
+
+  10.2 Your contribution is licensed to everyone under this licence and under
+       any later version of it that the Licensor publishes.
+
+  10.3 The Licensor may ask You to sign a short contributor agreement on these
+       terms before a contribution is merged.
+
+  10.4 A contribution to a directory that has its own licence under section 12
+       is made under that licence instead.
+
+11. Disclaimer of warranty and limitation of liability
+
+  TO THE FULLEST EXTENT PERMITTED BY LAW, THE SOFTWARE IS PROVIDED "AS IS",
+  WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+  TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+  NONINFRINGEMENT. TRANSMITTING VALUE, EXCHANGING DIGITAL ASSETS AND HANDLING
+  FIAT ARE REGULATED ACTIVITIES; YOU AND YOUR PARTNERS CARRY THE LICENCES AND
+  THE RESPONSIBILITY FOR THEM. TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO
+  EVENT SHALL THE AUTHORS, THE CONTRIBUTORS OR THE LICENSOR BE LIABLE FOR ANY
+  CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+  OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE, THE
+  SERA.CX PROTOCOL OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. NOTHING IN
+  THIS LICENCE EXCLUDES OR LIMITS LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED
+  BY LAW, INCLUDING FOR FRAUD OR FOR DEATH OR PERSONAL INJURY CAUSED BY
+  NEGLIGENCE.
+
+12. Deployed contracts
+
+  Where the Licensor states a separate licence in a directory containing smart
+  contract source that is deployed and verified on a public network, that
+  licence governs those files, so that deployed and verified contract source
+  stays byte-for-byte as published, and sections 2 and 3 apply to the Software
+  that calls them rather than to those files. Where no separate licence is
+  stated in such a directory, this licence applies to it.
+
+13. General
+
+  13.1 If a court or authority holds that section 3, or any part of it, is not
+       enforceable as a limit on the scope of the copyright licence, it is to
+       be enforced as a contractual term. If it is held not enforceable as a
+       contractual term either, then from the date of that holding the grant
+       in section 2 does not extend to Production Use in the jurisdiction
+       concerned, and Production Use there requires a separate written licence
+       from the Licensor. Every other provision remains in force, and any
+       provision held too broad is to be enforced to the widest extent the law
+       allows.
+
+  13.2 The Licensor may publish new versions of this licence. The Software is
+       licensed under the version it was received with. The Licensor may offer
+       later versions, and You may accept them for copies You hold.
+
+  13.3 This licence is the entire agreement about the Software between You and
+       the Licensor, unless You hold a separate written licence signed by the
+       Licensor. No term implied by a course of dealing, trade usage or the
+       conduct of the Licensor varies it.
+
+  13.4 The Licensor may assign this licence and its rights under it. You may
+       not assign Your rights under it except together with Your entire
+       business or product built on the Software, to a successor who accepts
+       this licence in writing.
+
+  13.5 Notices to the Licensor are to be addressed to Working Ants Inc. and
+       sent through the official Sera.cx repository of the Software, in the
+       way that repository's README describes, or by opening an issue there
+       where it describes none. A notice need not disclose confidential
+       figures in public: it may state that the details are available to the
+       Licensor on request. A notice the Licensor publishes in that repository
+       or in the Official Sources is effective against You when it is
+       published.
+
+  13.6 Lawful use. You are responsible for complying with the laws that apply
+       to Your use of the Software. No rights are granted under this licence
+       to a person with whom the Licensor is prohibited by law from dealing,
+       including under sanctions that apply to the Licensor.
+
+  13.7 Governing law and courts. This licence, and any dispute or claim
+       arising out of or in connection with it, is governed by the laws of
+       Singapore. The courts of Singapore have exclusive jurisdiction, except
+       that the Licensor may seek an injunction or other urgent relief, and
+       may enforce its intellectual property rights, in the courts of any
+       place where an infringement or breach occurs or where You are
+       established.
+
+  13.8 A person who is not a party to this licence has no right to enforce any
+       of its terms. The summary at the top of this document, and all
+       headings, are for convenience only and do not affect interpretation.
+       "Including" means including without limitation. Nothing in this licence
+       makes the Licensor a party to, or responsible for, any payment,
+       employment or settlement obligation of Yours.
+
+SPDX-License-Identifier: LicenseRef-Sera-Settlement-1.2
