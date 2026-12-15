@@ -18,6 +18,8 @@ import type { AppContext } from "../config.js";
 
 import {
   BatchQuoteInput,
+  Fx402InspectInput,
+  Fx402PayInput,
   ApprovalStatusInput,
   BuildApproveInput,
   BuildDepositInput,
@@ -136,6 +138,7 @@ import {
   withdrawSend,
 } from "./account.js";
 import { batchQuote, verifySignature, permitMetadata } from "./helpers.js";
+import { fx402Inspect, fx402Pay } from "./fx402.js";
 import {
   placeOrder,
   cancelOrder,
@@ -506,6 +509,16 @@ export const TOOLS: ToolDef[] = [
     handler: (ctx, args) => quoteRecipientAmount(ctx, args),
   },
   {
+    name: "sera.fx402_inspect",
+    title: "Inspect an x402 FX402 offer",
+    description:
+      "Sera FX402 (x402 `fx` scheme): request an https URL and, if it answers 402, return the seller's fx offers (asset, amount, payTo) with next steps. Does NOT pay. Use before sera.fx402_pay.",
+    inputSchema: Fx402InspectInput,
+    annotations: ANN.read("Inspect FX402 offer"),
+    category: "quote_planning",
+    handler: (ctx, args) => fx402Inspect(ctx, args),
+  },
+  {
     name: "sera.find_cheapest_settlement_path",
     title: "Find cheapest settlement path",
     description:
@@ -630,6 +643,16 @@ export const TOOLS: ToolDef[] = [
     annotations: ANN.destructive("Execute swap"),
     category: "execution",
     handler: (ctx, args) => executeSwap(ctx, args),
+  },
+  {
+    name: "sera.fx402_pay",
+    title: "Pay an x402 FX402 request (DESTRUCTIVE)",
+    description:
+      "Sera FX402: pay an x402 `fx` offer with a quote from this server (sera.get_quote, recipient = payTo, to = asset) and retry the request with PAYMENT-SIGNATURE. Refuses quotes that do not pay payTo at least `amount` of `asset`. Get explicit user confirmation of the cost first. Gated by POLICY_DRY_RUN, POLICY_ALLOWED_RECIPIENTS and POLICY_DAILY_VOLUME_CAP_USD.",
+    inputSchema: Fx402PayInput,
+    annotations: ANN.destructive("Pay FX402"),
+    category: "execution",
+    handler: (ctx, args) => fx402Pay(ctx, args),
   },
   {
     name: "sera.convert_and_send",

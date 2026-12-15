@@ -765,3 +765,32 @@ export const GetFillsForOrderInput = z.object({
   limit: z.number().int().min(1).max(500).optional(),
   offset: z.number().int().nonnegative().optional(),
 });
+
+// ── Sera FX402 (x402 `fx` scheme) ──
+const Fx402Http = {
+  url: z.string().url().max(2048).describe("https URL of the x402-protected resource."),
+  method: z.enum(["GET", "POST", "PUT", "PATCH", "DELETE"]).optional().describe("HTTP method. Default GET."),
+  headers: z.record(z.string()).optional().describe("Extra request headers (no secrets)."),
+  body: z.string().max(100_000).optional().describe("Request body, if any."),
+};
+
+export const Fx402InspectInput = z.object(Fx402Http);
+
+export const Fx402PayInput = z.object({
+  ...Fx402Http,
+  requirements: z
+    .object({
+      scheme: z.literal("fx"),
+      network: z.string(),
+      asset: EvmAddress,
+      amount: z.string().regex(/^\d+$/),
+      payTo: EvmAddress,
+    })
+    .passthrough()
+    .describe("The fx_offers[].requirements entry from sera.fx402_inspect, unchanged."),
+  resource: z.unknown().optional().describe("`resource` from sera.fx402_inspect, unchanged."),
+  uuid: Uuid.describe("Quote UUID from sera.get_quote on this server (recipient = payTo, to = asset)."),
+  signature: HexSignature.optional().describe("EIP-712 signature over the quote's route_params. Required in external signer mode."),
+  permit_signature: HexSignature.optional(),
+  permit_deadline: z.number().int().positive().optional(),
+});
