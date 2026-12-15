@@ -4,6 +4,11 @@ All notable changes to `sera-mcp` are documented in this file. Versions follow [
 
 ## [Unreleased]
 
+### Added — Sera FX402 (58 → 60 tools)
+
+- `sera.fx402_inspect`: read an x402 `fx` offer (asset, amount, payTo) from an https URL that answers 402. Does not pay.
+- `sera.fx402_pay` (execution, destructive): pays the offer with a quote this server issued and retries with `PAYMENT-SIGNATURE`. Refuses a quote that does not pay `payTo` at least `amount` of `asset`. Honours `POLICY_DRY_RUN`, `POLICY_ALLOWED_RECIPIENTS` and the daily volume cap. Only https URLs, and private hosts are blocked unless `SERA_FX402_ALLOW_HTTP=true`.
+
 ### Added
 
 - `sera.approval_status`, a read-only Vault allowance check. It resolves the Vault from live config and returns an explicit `sera.build_approve` next step only when the allowance is insufficient; it never builds, signs, or broadcasts a transaction.

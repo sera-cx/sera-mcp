@@ -12,17 +12,17 @@ This package also ships a `sera` CLI for cron jobs, CI scripts, and ops debuggin
 
 ## What you get
 
-**58 tools across 11 categories** (source of truth: [`src/tools/registry.ts`](src/tools/registry.ts)). Under the default `SERA_SIGNER_MODE=external`, `sera.convert_and_send` is hidden (local-signer only), so `tools/list` returns **57**.
+**60 tools across 11 categories** (source of truth: [`src/tools/registry.ts`](src/tools/registry.ts)). Under the default `SERA_SIGNER_MODE=external`, `sera.convert_and_send` is hidden (local-signer only), so `tools/list` returns **59**.
 
 | Category | Tools |
 |---|---|
 | Discovery | `list_currencies`, `get_markets`, `get_trading_pairs`, `get_wallet_info`, `doctor`, `search_coins`, `get_coin_metadata`, `get_coin_history` |
 | Pricing & analytics | `get_fx_rate`, `compare_to_external_fx`, `multi_source_mid`, `spread_radar` |
 | Liquidity probing | `scan_markets`, `find_deals`, `maker_quote_ladder`, `probe_depth`, `round_trip_cost`, `infer_book`, `market_health`, `fx_quote_diff`, `compare_corridors` |
-| Quote & planning | `get_quote`, `prepare_swap`, `quote_recipient_amount`, `find_cheapest_settlement_path`, `limit_watcher`, `batch_quote` |
+| Quote & planning | `get_quote`, `prepare_swap`, `quote_recipient_amount`, `find_cheapest_settlement_path`, `limit_watcher`, `batch_quote`, `fx402_inspect` |
 | Treasury | `get_balances`, `treasury_value`, `exposure_report`, `rebalance_plan`, `pay_invoice`, `settlement_status` |
 | History | `fx_history`, `fx_volatility`, `corridor_pnl` |
-| Execution | `execute_swap`, `convert_and_send` (local-signer only) |
+| Execution | `execute_swap`, `fx402_pay`, `convert_and_send` (local-signer only) |
 | Account (tx builders) | `build_approve`, `approval_status`, `build_deposit`, `build_transfer`, `send_tx`, `send_transfer` |
 | Withdraw (dual-sig) | `withdraw_request`, `withdraw_build`, `withdraw_send` |
 | Debugging | `verify_signature`, `permit_metadata` |
@@ -31,6 +31,18 @@ This package also ships a `sera` CLI for cron jobs, CI scripts, and ops debuggin
 **5 resources** (`sera://currencies`, `sera://markets`, `sera://config`, `sera://help/tools`, `sera://help/quickstart`) — hosts can browse without burning tool-call budget.
 
 **4 slash-prompt templates** for common workflows: `sera.deal_scan`, `sera.treasury_brief`, `sera.invoice_optimizer`, `sera.fx_integrity_check`.
+
+
+### Sera FX402 (x402 `fx` scheme)
+
+Pay an x402 API that charges in a different stablecoin than the one you hold. The seller gets an exact amount of its own token, and Sera settles the swap atomically.
+
+1. `sera.fx402_inspect { url }` returns the seller's `fx` offer (asset, amount, payTo).
+2. `sera.quote_recipient_amount` and then `sera.get_quote` with `recipient = payTo` and `gas_mode: "pay_more"`. Show the cost and get the user's confirmation.
+3. The wallet signs `route_params`.
+4. `sera.fx402_pay { url, requirements, uuid, signature }` retries the request with `PAYMENT-SIGNATURE`.
+
+`fx402_pay` uses only quotes this server issued and refuses one that does not pay `payTo` at least `amount` of `asset`. Only `https` URLs are allowed, and private hosts are blocked (`SERA_FX402_ALLOW_HTTP=true` lifts both for local testing). Spec and facilitator: [sera-agents/x402/fx](https://github.com/sera-cx/sera-agents/tree/main/x402/fx).
 
 ## Install
 
